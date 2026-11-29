@@ -48,7 +48,12 @@ header p{color:var(--muted);margin:10px 0 0}
 .listen a{display:inline-flex;align-items:center;min-height:40px;background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 14px;font-weight:600;font-size:14px;margin:0 6px 6px 0}
 .listen a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 details{margin-top:8px;border:1px solid var(--line);background:var(--card)}
-summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Archivo Black',sans-serif;font-size:20px;line-height:1;color:var(--accent)}
+details[open]>summary::after{content:"\2212"}
+summary:hover{background:var(--paper)}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 dl.map{padding:4px 14px 14px;font-size:14px;margin:0}
 dl.map dt{font-weight:600;margin-top:8px}
 dl.map dd{margin:2px 0 0}
@@ -89,7 +94,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
           <div class="release">Station Model Violence · Anti Fade / Static Shock · Australia</div>
           <p class="why">Hard-driving Sydney post-punk with spiralling guitar lines, a bit of sax and a jittery, anxious push. If you love Institute's tension and Total Control's drive, this debut is the one to start with.</p>
           <div class="listen"><a href="https://stationmodelviolence.bandcamp.com/album/station-model-violence">Bandcamp</a></div>
-          <details><summary>The map: how I found this</summary>
+          <details><summary>The map: how I found this (click to open)</summary>
             <dl class="map">
               <dt>Found via</dt><dd><a href="https://www.treblezine.com/the-13-best-punk-albums-of-winter-2026/">Treble, The 13 Best Punk Albums of Winter 2026</a>, which named it an early favourite of the year.</dd>
               <dt>Scene</dt><dd>Sydney, Australia. The members come out of Total Control, DEN, R.M.F.C. and Slug Guts.</dd>
@@ -108,7 +113,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
           <div class="release">Real Simple · Total Punk Records · Canada</div>
           <p class="why">Snotty, raw '60s-style garage slop mashed into skronky punk, with hooks that come out of nowhere. Think Useless Eaters or Bad Sports played through a Sonics fuzzbox: eight songs, no wasted seconds.</p>
           <div class="listen"><a href="https://totalpunkrecords.bandcamp.com/album/real-simple">Bandcamp</a></div>
-          <details><summary>The map: how I found this</summary>
+          <details><summary>The map: how I found this (click to open)</summary>
             <dl class="map">
               <dt>Found via</dt><dd><a href="https://daily.bandcamp.com/best-punk/the-best-punk-on-bandcamp-october-2026">Bandcamp Daily, The Best Punk on Bandcamp, October 2026</a></dd>
               <dt>Scene</dt><dd>Montreal, which has a long run of trashy garage-punk bands.</dd>
@@ -127,7 +132,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
           <div class="release">No Fun At All · Feel It Records · USA</div>
           <p class="why">Fuzzed-out, spastic Philly punk with two singers trading lines, a 12-string guitar and sharp, funny lyrics. Stereogum puts it next to Smirk, and that's the right neighbourhood.</p>
           <div class="listen"><a href="https://meshphilly.bandcamp.com/album/no-fun-at-all-2">Bandcamp</a></div>
-          <details><summary>The map: how I found this</summary>
+          <details><summary>The map: how I found this (click to open)</summary>
             <dl class="map">
               <dt>Found via</dt><dd><a href="https://stereogum.com/2502608/mesh-announce-debut-album-no-fun-at-all-hear-violent-peasant/music">Stereogum's album announcement</a> and <a href="https://bigtakeover.com/recordings/mesh-no-fun-at-all-feel-it-records">The Big Takeover's review</a>. Start with the single "Violent Peasant".</dd>
               <dt>Scene</dt><dd>Philadelphia, PA. The band formed about five years ago, and their 2021 EP came out on Born Yesterday.</dd>
@@ -146,7 +151,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
           <div class="release">Violent Winter · General Speech · USA</div>
           <p class="why">A blistering 24-minute debut of old-school hardcore: guttural vocals, very fast gallops and screeching power chords. For when you want the Discharge and GBH rush in a modern band.</p>
           <div class="listen"><a href="https://generalspeech.bandcamp.com/album/violent-winter">Bandcamp</a></div>
-          <details><summary>The map: how I found this</summary>
+          <details><summary>The map: how I found this (click to open)</summary>
             <dl class="map">
               <dt>Found via</dt><dd>Two separate picks: <a href="https://daily.bandcamp.com/best-punk/the-best-punk-on-bandcamp-september-2026">Bandcamp Daily, Best Punk, September 2026</a>, and <a href="https://www.treblezine.com/10-great-punk-albums-from-fall-2026/">Treble, 10 Great Punk Albums from Fall 2026</a>.</dd>
               <dt>Scene</dt><dd>Philadelphia's DIY hardcore scene.</dd>
@@ -165,7 +170,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
           <div class="release">La Banda Es La Ley · Roachleg Records · Canada</div>
           <p class="why">This week's stretch pick: raw, old-school punk shouted in Spanish, with a hazy deathrock chorus wash over the guitars. It still moves fast and mean, like early LA punk with a gothic shadow.</p>
           <div class="listen"><a href="https://puramania.bandcamp.com/album/la-banda-es-la-ley">Bandcamp</a></div>
-          <details><summary>The map: how I found this</summary>
+          <details><summary>The map: how I found this (click to open)</summary>
             <dl class="map">
               <dt>Found via</dt><dd><a href="https://www.treblezine.com/the-13-best-punk-albums-of-winter-2026/">Treble, The 13 Best Punk Albums of Winter 2026</a></dd>
               <dt>Scene</dt><dd>Vancouver, BC, the city of D.O.A. This is the band's first full-length after several EPs and 7-inches.</dd>
