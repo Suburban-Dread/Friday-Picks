@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Picks Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: record-store clerk's ledger; plain, direct, a little loud.
+   IDEA: a stack of dated weekly flyers stapled behind the counter, newest on top.
+   PICTURE: the week strip: a row of date stamps, one per Friday, that jumps to that week.
+   COLOUR and TYPE: same as This Week: paper, ink, punk red; Archivo Black + Inter.
+   LAYOUT: one 760px column; header, week strip, search, then week sections newest first. */
+:root{color-scheme:light dark;--paper:light-dark(#f4f1ea,#141210);--ink:light-dark(#111,#f1ede4);--card:light-dark(#fff,#1e1b18);--accent:light-dark(#d62d20,#ff5a4a);--muted:light-dark(#5f5a52,#a8a196);--line:light-dark(#d9d4c7,#3a352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+a{color:inherit}
+header h1{font-family:'Archivo Black',sans-serif;font-size:clamp(34px,7vw,56px);line-height:1;margin:0;text-transform:uppercase;letter-spacing:-1px}
+header p{color:var(--muted);margin:10px 0 0}
+.tally{margin-top:6px;font-weight:600;color:var(--accent)}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:22px 0 6px;scroll-snap-type:x mandatory}
+.stamp{flex:none;scroll-snap-align:start;display:block;text-decoration:none;border:3px solid var(--ink);background:var(--card);padding:8px 14px;min-height:44px;transform:rotate(-1.5deg);transition:transform .15s}
+.stamp:nth-child(even){transform:rotate(1.2deg)}
+.stamp:hover,.stamp:focus-visible{transform:rotate(0) translateY(-2px);outline:none;border-color:var(--accent)}
+.stamp b{display:block;font-family:'Archivo Black',sans-serif;font-size:20px;line-height:1.1;text-transform:uppercase}
+.stamp span{font-size:13px;color:var(--muted)}
+.stamp.new{background:var(--ink);color:var(--paper)}.stamp.new span{color:var(--paper);opacity:.8}
+.find{margin:18px 0 6px}
+.find label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.find input{width:100%;font:16px Inter,sans-serif;padding:11px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);min-height:44px}
+.find input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px;min-height:1.2em}
+.week{margin-top:44px}
+.week>h2{font-family:'Archivo Black',sans-serif;font-size:clamp(24px,5vw,34px);line-height:1.05;margin:0;text-transform:uppercase;border-bottom:6px solid var(--ink);padding-bottom:8px}
+.week>h2 small{display:block;font-family:Inter,sans-serif;font-size:14px;color:var(--accent);text-transform:none;font-weight:600;margin-bottom:4px}
+.pick{border-top:2px solid var(--line);padding:20px 0 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px}
+.week .pick:first-of-type{border-top:0}
+.num{font-family:'Archivo Black',sans-serif;color:var(--accent);font-size:22px;line-height:1.2}
+.pick h3{font-family:'Archivo Black',sans-serif;font-size:24px;margin:0 0 2px;text-transform:uppercase;line-height:1.1}
+.release{color:var(--muted);font-size:15px;margin-bottom:8px}
+.why{font-size:17px;margin:0 0 12px}
+.listen a{display:inline-flex;align-items:center;min-height:40px;background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 14px;font-weight:600;font-size:14px;margin:0 6px 6px 0}
+.listen a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details{margin-top:8px;border:1px solid var(--line);background:var(--card)}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+dl.map{padding:4px 14px 14px;font-size:14px;margin:0}
+dl.map dt{font-weight:600;margin-top:8px}
+dl.map dd{margin:2px 0 0}
+.none{padding:28px 0;font-size:17px;display:none}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:600px){.pick{grid-template-columns:minmax(0,1fr)}.num{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Friday Picks</h1>
+    <p>Every week's picks from the Music Agent, newest first. The listener gets the music. The nerd gets the map.</p>
+    <div class="tally" id="tally"></div>
+  </header>
+
+  <nav class="strip" id="strip" aria-label="Jump to a week"></nav>
+
+  <div class="find">
+    <label for="q">Search all weeks</label>
+    <input id="q" type="search" placeholder="Band, label, city, country or sound" autocomplete="off">
+    <div class="hint" id="hint" aria-live="polite"></div>
+  </div>
+  <p class="none" id="none">Nothing matches that yet.</p>
+
+  <div id="weeks">
+    <!-- NEW WEEKS GO HERE: insert each new <section class="week"> directly below this line, so the newest week is first. -->
+
+    <section class="week" id="w-2026-11-27" data-date="2026-11-27">
+      <h2><small>Friday, November 27, 2026</small>Week of November 27</h2>
+
+      <article class="pick">
+        <div class="num">01</div>
+        <div>
+          <h3>Station Model Violence</h3>
+          <div class="release">Station Model Violence · Anti Fade / Static Shock · Australia</div>
+          <p class="why">Hard-driving Sydney post-punk with spiralling guitar lines, a bit of sax and a jittery, anxious push. If you love Institute's tension and Total Control's drive, this debut is the one to start with.</p>
+          <div class="listen"><a href="https://stationmodelviolence.bandcamp.com/album/station-model-violence">Bandcamp</a></div>
+          <details><summary>The map: how I found this</summary>
+            <dl class="map">
+              <dt>Found via</dt><dd><a href="https://www.treblezine.com/the-13-best-punk-albums-of-winter-2026/">Treble, The 13 Best Punk Albums of Winter 2026</a>, which named it an early favourite of the year.</dd>
+              <dt>Scene</dt><dd>Sydney, Australia. The members come out of Total Control, DEN, R.M.F.C. and Slug Guts.</dd>
+              <dt>Label</dt><dd>Anti Fade Records (Melbourne), with Static Shock (UK) selling the vinyl in Europe. Released February 27, 2026.</dd>
+              <dt>Connects to</dt><dd>Institute and The Drin for the wiry, tense post-punk. The Total Control lineage links it to the same Aussie underground that produced Eddy Current Suppression Ring.</dd>
+              <dt>Go deeper</dt><dd>Total Control's back catalogue; R.M.F.C.; the Anti Fade Records Bandcamp.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="pick">
+        <div class="num">02</div>
+        <div>
+          <h3>Retail Simps</h3>
+          <div class="release">Real Simple · Total Punk Records · Canada</div>
+          <p class="why">Snotty, raw '60s-style garage slop mashed into skronky punk, with hooks that come out of nowhere. Think Useless Eaters or Bad Sports played through a Sonics fuzzbox: eight songs, no wasted seconds.</p>
+          <div class="listen"><a href="https://totalpunkrecords.bandcamp.com/album/real-simple">Bandcamp</a></div>
+          <details><summary>The map: how I found this</summary>
+            <dl class="map">
+              <dt>Found via</dt><dd><a href="https://daily.bandcamp.com/best-punk/the-best-punk-on-bandcamp-october-2026">Bandcamp Daily, The Best Punk on Bandcamp, October 2026</a></dd>
+              <dt>Scene</dt><dd>Montreal, which has a long run of trashy garage-punk bands.</dd>
+              <dt>Label</dt><dd>Total Punk Records (Florida), one of the most reliable garage-punk singles labels going. Released October 11, 2026.</dd>
+              <dt>Connects to</dt><dd>Useless Eaters and Bad Sports for the fried garage-punk; The Sonics for the '60s fuzz underneath.</dd>
+              <dt>Go deeper</dt><dd>The Total Punk Records Bandcamp catalogue; Useless Eaters' early singles; Teengenerate for the '90s version of this energy.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="pick">
+        <div class="num">03</div>
+        <div>
+          <h3>Mesh</h3>
+          <div class="release">No Fun At All · Feel It Records · USA</div>
+          <p class="why">Fuzzed-out, spastic Philly punk with two singers trading lines, a 12-string guitar and sharp, funny lyrics. Stereogum puts it next to Smirk, and that's the right neighbourhood.</p>
+          <div class="listen"><a href="https://meshphilly.bandcamp.com/album/no-fun-at-all-2">Bandcamp</a></div>
+          <details><summary>The map: how I found this</summary>
+            <dl class="map">
+              <dt>Found via</dt><dd><a href="https://stereogum.com/2502608/mesh-announce-debut-album-no-fun-at-all-hear-violent-peasant/music">Stereogum's album announcement</a> and <a href="https://bigtakeover.com/recordings/mesh-no-fun-at-all-feel-it-records">The Big Takeover's review</a>. Start with the single "Violent Peasant".</dd>
+              <dt>Scene</dt><dd>Philadelphia, PA. The band formed about five years ago, and their 2021 EP came out on Born Yesterday.</dd>
+              <dt>Label</dt><dd>Feel It Records (Cincinnati). This debut LP came out July 24, 2026.</dd>
+              <dt>Connects to</dt><dd>Smirk, the closest comparison the writers make, and Snõõper. Scene Point Blank also files it under eggpunk and post-punk.</dd>
+              <dt>Go deeper</dt><dd>Mesh's 2021 self-titled EP; the Feel It Records catalogue; Snõõper.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="pick">
+        <div class="num">04</div>
+        <div>
+          <h3>Early Grave</h3>
+          <div class="release">Violent Winter · General Speech · USA</div>
+          <p class="why">A blistering 24-minute debut of old-school hardcore: guttural vocals, very fast gallops and screeching power chords. For when you want the Discharge and GBH rush in a modern band.</p>
+          <div class="listen"><a href="https://generalspeech.bandcamp.com/album/violent-winter">Bandcamp</a></div>
+          <details><summary>The map: how I found this</summary>
+            <dl class="map">
+              <dt>Found via</dt><dd>Two separate picks: <a href="https://daily.bandcamp.com/best-punk/the-best-punk-on-bandcamp-september-2026">Bandcamp Daily, Best Punk, September 2026</a>, and <a href="https://www.treblezine.com/10-great-punk-albums-from-fall-2026/">Treble, 10 Great Punk Albums from Fall 2026</a>.</dd>
+              <dt>Scene</dt><dd>Philadelphia's DIY hardcore scene.</dd>
+              <dt>Label</dt><dd>General Speech, a Philly DIY punk and hardcore label. Released September 14, 2026; 15 tracks.</dd>
+              <dt>Connects to</dt><dd>Discharge and GBH for the D-beat speed, The Exploited for the snarl, and Negative Approach for the stripped-down aggression.</dd>
+              <dt>Go deeper</dt><dd>The General Speech label Bandcamp; Invertebrates (Richmond, on Beach Impediment).</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="pick">
+        <div class="num">05</div>
+        <div>
+          <h3>Pura Manía</h3>
+          <div class="release">La Banda Es La Ley · Roachleg Records · Canada</div>
+          <p class="why">This week's stretch pick: raw, old-school punk shouted in Spanish, with a hazy deathrock chorus wash over the guitars. It still moves fast and mean, like early LA punk with a gothic shadow.</p>
+          <div class="listen"><a href="https://puramania.bandcamp.com/album/la-banda-es-la-ley">Bandcamp</a></div>
+          <details><summary>The map: how I found this</summary>
+            <dl class="map">
+              <dt>Found via</dt><dd><a href="https://www.treblezine.com/the-13-best-punk-albums-of-winter-2026/">Treble, The 13 Best Punk Albums of Winter 2026</a></dd>
+              <dt>Scene</dt><dd>Vancouver, BC, the city of D.O.A. This is the band's first full-length after several EPs and 7-inches.</dd>
+              <dt>Label</dt><dd>Roachleg Records (per Treble). Eight tracks, all in Spanish.</dd>
+              <dt>Connects to</dt><dd>The Weirdos and Germs for the raw LA-style snarl, and Rudimentary Peni for the dark, deathrock edge.</dd>
+              <dt>Go deeper</dt><dd>Pura Manía's earlier EPs on their Bandcamp; the Roachleg Records catalogue; Rudimentary Peni's <em>Death Church</em>.</dd>
+            </dl>
+          </details>
+        </div>
+      </article>
+    </section>
+
+  </div>
+
+  <footer>
+    New picks every Friday, found by an AI music-discovery agent that digs through small labels, radio playlists, zines and Bandcamp so you don't have to.
+  </footer>
+</main>
+<script>
+{
+  const weeks = [...document.querySelectorAll('.week')];
+  const picks = document.querySelectorAll('.pick');
+  const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month:'short', day:'numeric'});
+  const yr = d => d.slice(0, 4);
+  const strip = document.getElementById('strip');
+  weeks.forEach((w, i) => {
+    const a = document.createElement('a');
+    a.className = 'stamp' + (i === 0 ? ' new' : '');
+    a.href = '#' + w.id;
+    const b = document.createElement('b'); b.textContent = fmt(w.dataset.date);
+    const s = document.createElement('span');
+    s.textContent = (i === 0 ? 'Latest · ' : '') + w.querySelectorAll('.pick').length + ' picks · ' + yr(w.dataset.date);
+    a.append(b, s); strip.append(a);
+  });
+  document.getElementById('tally').textContent =
+    picks.length + ' picks across ' + weeks.length + (weeks.length === 1 ? ' week' : ' weeks') + ' so far';
+
+  const q = document.getElementById('q'), hint = document.getElementById('hint'), none = document.getElementById('none');
+  const run = () => {
+    const t = q.value.trim().toLowerCase();
+    let n = 0;
+    picks.forEach(p => { const hit = !t || p.textContent.toLowerCase().includes(t); p.hidden = !hit; if (hit) n++; });
+    weeks.forEach(w => { w.hidden = !w.querySelector('.pick:not([hidden])'); });
+    strip.hidden = !!t;
+    none.style.display = n ? 'none' : 'block';
+    hint.textContent = t ? n + (n === 1 ? ' pick matches' : ' picks match') : '';
+  };
+  q.addEventListener('input', run);
+
+  const go = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); };
+  window.addEventListener('hashchange', go); go();
+}
+</script>
+</body>
+</html>
