@@ -96,6 +96,10 @@ footer a{color:inherit;font-weight:600}
 .cal a{color:var(--ink);text-underline-offset:2px}
 .cal a:hover{color:var(--accent)}
 .cal .src{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+.cal .pick-area{display:block;margin:12px 0 4px;font-size:13px;font-weight:600}
+.cal select{display:block;width:100%;margin-top:6px;padding:8px 10px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--accent);border-radius:0}
+.cal select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.cal .empty{color:var(--muted);font-style:italic}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr);gap:0}.cal{position:static;order:-1;max-height:none;margin-top:28px}}
 @media(max-width:760px){.mast .wrap{flex-direction:column;align-items:flex-start;gap:18px;padding:16px 16px 20px}.mast img{width:100%;max-width:420px}.mast .tagline{font-size:18px}.row{grid-template-columns:minmax(0,1fr)}.art{max-width:350px;width:100%}}
 @media(max-width:600px){.mast .label{padding:6px 14px 9px}.pick{grid-template-columns:minmax(0,1fr);padding:18px 16px;margin-right:6px;box-shadow:6px 6px 0 var(--ink)}.num{font-size:28px;margin-bottom:4px}.mast .label{bottom:-24px}}
@@ -385,17 +389,306 @@ footer a{color:inherit;font-weight:600}
 
   </div>
 
-  <!-- CALENDAR START: the Friday task replaces everything between these two lines -->
+  <!-- CALENDAR START: the Friday task updates only the JSON inside <script id="shows-data"> -->
   <aside class="cal" aria-labelledby="cal-h">
     <h2 id="cal-h">Calendar</h2>
-    <p class="note">Shows this week, anywhere in the world, by Suburban Dread favorites and picked bands.</p>
-    <h3>Fri Nov 27 – Thu Dec 3</h3>
-    <ul>
-      <li><time>Sun, Nov 29</time><b><a href="https://www.bandsintown.com/e/109004155-wine-lips-at-ooey-gooey's" target="_blank" rel="noopener">Wine Lips</a></b>Ooey Gooey’s, Hamilton, ON, Canada</li>
-      <li><time>Wed, Dec 2</time><b><a href="https://www.bandsintown.com/e/109004169-wine-lips-at-time-out-of-mind" target="_blank" rel="noopener">Wine Lips</a></b>Time Out Of Mind, Essex, ON, Canada</li>
-      <li><time>Thu, Dec 3</time><b><a href="https://www.bandsintown.com/e/109004150-wine-lips-at-rivoli" target="_blank" rel="noopener">Wine Lips</a></b>Rivoli, Toronto, ON, Canada</li>
-    </ul>
-    <p class="src">Dates from Bandsintown and <a href="http://www.foopee.com/punk/the-list/" target="_blank" rel="noopener">The List</a>. Updated every Friday with the new picks. Check with the venue before you go.</p>
+    <label class="pick-area" for="area">Show me
+      <select id="area">
+        <option value="week">This week, everywhere</option>
+        <option value="Bay Area">Bay Area (SF, Oakland, Berkeley, San Jose)</option>
+        <option value="PNW">PNW (Seattle, Portland)</option>
+        <option value="SoCal">SoCal (LA, San Diego)</option>
+        <option value="Denver">Denver</option>
+        <option value="Great Lakes">Great Lakes (Minneapolis, Milwaukee, Cleveland)</option>
+        <option value="Chicago">Chicago</option>
+        <option value="Detroit">Detroit</option>
+        <option value="Austin">Austin</option>
+        <option value="Dallas">Dallas</option>
+        <option value="Nashville">Nashville</option>
+        <option value="Atlanta">Atlanta</option>
+        <option value="Philly">Philly</option>
+        <option value="DC">DC</option>
+        <option value="Boston">Boston</option>
+        <option value="NYC">NYC</option>
+        <option value="Toronto">Toronto</option>
+      </select>
+    </label>
+    <p class="note" id="cal-note"></p>
+    <ul id="cal-list"></ul>
+    <p class="src">Shows by Suburban Dread favorites and picked bands. Dates from Bandsintown and <a href="http://www.foopee.com/punk/the-list/" target="_blank" rel="noopener">The List</a>, updated every Friday. Check with the venue before you go.</p>
+    <script type="application/json" id="shows-data">
+{
+ "updated": "2026-11-29",
+ "weekStart": "2026-11-27",
+ "weekEnd": "2026-12-03",
+ "shows": [
+  {
+   "date": "2026-11-29",
+   "band": "Wine Lips",
+   "venue": "Ooey Gooey’s",
+   "city": "Hamilton, ON, Canada",
+   "area": "",
+   "url": "https://www.bandsintown.com/e/109004155-wine-lips-at-ooey-gooey's"
+  },
+  {
+   "date": "2026-12-02",
+   "band": "Wine Lips",
+   "venue": "Time Out Of Mind",
+   "city": "Essex, ON, Canada",
+   "area": "",
+   "url": "https://www.bandsintown.com/e/109004169-wine-lips-at-time-out-of-mind"
+  },
+  {
+   "date": "2026-12-03",
+   "band": "Wine Lips",
+   "venue": "Rivoli",
+   "city": "Toronto, ON, Canada",
+   "area": "Toronto",
+   "url": "https://www.bandsintown.com/e/109004150-wine-lips-at-rivoli"
+  },
+  {
+   "date": "2027-03-04",
+   "band": "Sex Mex",
+   "venue": "Mohawk",
+   "city": "Austin, TX",
+   "area": "Austin",
+   "url": "https://www.bandsintown.com/e/109159138-sex-mex-at-mohawk-austin"
+  },
+  {
+   "date": "2027-03-05",
+   "band": "Wine Lips",
+   "venue": "Warsaw",
+   "city": "Brooklyn, NY",
+   "area": "NYC",
+   "url": "https://www.bandsintown.com/e/1040367324-wine-lips-at-warsaw"
+  },
+  {
+   "date": "2027-03-07",
+   "band": "Wine Lips",
+   "venue": "Howard Theatre",
+   "city": "Washington, DC",
+   "area": "DC",
+   "url": "https://www.bandsintown.com/e/1041022529-wine-lips-at-howard-theatre"
+  },
+  {
+   "date": "2027-03-10",
+   "band": "Sex Mex",
+   "venue": "The Cobra",
+   "city": "Nashville, TN",
+   "area": "Nashville",
+   "url": "https://www.bandsintown.com/e/109159147-sex-mex-at-the-cobra"
+  },
+  {
+   "date": "2027-03-14",
+   "band": "Sex Mex",
+   "venue": "Mahall's",
+   "city": "Lakewood (Cleveland), OH",
+   "area": "Great Lakes",
+   "url": "https://www.bandsintown.com/e/109202802-sex-mex-at-mahall's"
+  },
+  {
+   "date": "2027-03-15",
+   "band": "Sex Mex",
+   "venue": "Ziggy's",
+   "city": "Ypsilanti, MI",
+   "area": "Detroit",
+   "url": "https://www.bandsintown.com/e/109159153-sex-mex-at-ziggy's"
+  },
+  {
+   "date": "2027-03-16",
+   "band": "Sex Mex",
+   "venue": "Cole's Bar",
+   "city": "Chicago, IL",
+   "area": "Chicago",
+   "url": "https://www.bandsintown.com/e/109159154-sex-mex-at-cole's-bar"
+  },
+  {
+   "date": "2027-03-18",
+   "band": "Sex Mex",
+   "venue": "MKeUltra",
+   "city": "Milwaukee, WI",
+   "area": "Great Lakes",
+   "url": "https://www.bandsintown.com/e/109159166-sex-mex-at-mkeultra"
+  },
+  {
+   "date": "2027-03-20",
+   "band": "Sex Mex",
+   "venue": "Cloudland Theater",
+   "city": "Minneapolis, MN",
+   "area": "Great Lakes",
+   "url": "https://www.bandsintown.com/e/109159170-sex-mex-at-cloudland-theater"
+  },
+  {
+   "date": "2027-04-07",
+   "band": "The Chats",
+   "venue": "The UC Theatre",
+   "city": "Berkeley, CA",
+   "area": "Bay Area",
+   "url": "https://www.bandsintown.com/e/109116026-the-chats-at-the-uc-theatre"
+  },
+  {
+   "date": "2027-04-09",
+   "band": "The Chats",
+   "venue": "Roseland Theater",
+   "city": "Portland, OR",
+   "area": "PNW",
+   "url": "https://www.bandsintown.com/e/109116031-the-chats-at-roseland-theater"
+  },
+  {
+   "date": "2027-04-10",
+   "band": "The Chats",
+   "venue": "The Showbox",
+   "city": "Seattle, WA",
+   "area": "PNW",
+   "url": "https://www.bandsintown.com/e/109116008-the-chats-at-the-showbox"
+  },
+  {
+   "date": "2027-04-15",
+   "band": "The Chats",
+   "venue": "Marquis Theater",
+   "city": "Denver, CO",
+   "area": "Denver",
+   "url": "https://www.bandsintown.com/e/109116013-the-chats-at-marquis-theater"
+  },
+  {
+   "date": "2027-04-16",
+   "band": "The Chats",
+   "venue": "Summit Music Hall",
+   "city": "Denver, CO",
+   "area": "Denver",
+   "url": "https://www.bandsintown.com/e/109126271-the-chats-at-summit-music-hall"
+  },
+  {
+   "date": "2027-04-20",
+   "band": "The Chats",
+   "venue": "The Fillmore",
+   "city": "Minneapolis, MN",
+   "area": "Great Lakes",
+   "url": "https://www.bandsintown.com/e/109116018-the-chats-at-the-fillmore-minneapolis"
+  },
+  {
+   "date": "2027-04-21",
+   "band": "The Chats",
+   "venue": "Metro",
+   "city": "Chicago, IL",
+   "area": "Chicago",
+   "url": "https://www.bandsintown.com/e/109116020-the-chats-at-metro-chicago"
+  },
+  {
+   "date": "2027-04-23",
+   "band": "The Chats",
+   "venue": "Saint Andrew's Hall",
+   "city": "Detroit, MI",
+   "area": "Detroit",
+   "url": "https://www.bandsintown.com/e/109116030-the-chats-at-saint-andrew's-hall"
+  },
+  {
+   "date": "2027-04-24",
+   "band": "The Chats",
+   "venue": "Danforth Music Hall",
+   "city": "Toronto, ON",
+   "area": "Toronto",
+   "url": "https://www.bandsintown.com/e/109116014-the-chats-at-danforth-music-hall"
+  },
+  {
+   "date": "2027-04-27",
+   "band": "The Chats",
+   "venue": "Paradise Rock Club",
+   "city": "Boston, MA",
+   "area": "Boston",
+   "url": "https://www.bandsintown.com/e/109116025-the-chats-at-paradise-rock-club"
+  },
+  {
+   "date": "2027-04-29",
+   "band": "The Chats",
+   "venue": "Warsaw",
+   "city": "Brooklyn, NY",
+   "area": "NYC",
+   "url": "https://www.bandsintown.com/e/109116035-the-chats-at-warsaw"
+  },
+  {
+   "date": "2027-04-30",
+   "band": "The Chats",
+   "venue": "Gramercy Theatre",
+   "city": "New York, NY",
+   "area": "NYC",
+   "url": "https://www.bandsintown.com/e/109148632-the-chats-at-gramercy-theatre"
+  },
+  {
+   "date": "2027-05-01",
+   "band": "Sex Mex",
+   "venue": "Soda Bar",
+   "city": "San Diego, CA",
+   "area": "SoCal",
+   "url": "https://www.bandsintown.com/e/109159179-sex-mex-at-soda-bar"
+  },
+  {
+   "date": "2027-05-02",
+   "band": "Sex Mex",
+   "venue": "Permanent Records Roadhouse",
+   "city": "Los Angeles, CA",
+   "area": "SoCal",
+   "url": "https://www.bandsintown.com/e/109167042-sex-mex-at-permanent-records-roadhouse"
+  },
+  {
+   "date": "2027-05-03",
+   "band": "The Chats",
+   "venue": "The Masquerade (Heaven)",
+   "city": "Atlanta, GA",
+   "area": "Atlanta",
+   "url": "https://www.bandsintown.com/e/109116010-the-chats-at-the-masquerade-(heaven)"
+  },
+  {
+   "date": "2027-05-06",
+   "band": "Sex Mex",
+   "venue": "Clock-Out Lounge",
+   "city": "Seattle, WA",
+   "area": "PNW",
+   "url": "https://www.bandsintown.com/e/109159181-sex-mex-at-clock-out-lounge"
+  },
+  {
+   "date": "2027-05-09",
+   "band": "Sex Mex",
+   "venue": "Hi-Dive",
+   "city": "Denver, CO",
+   "area": "Denver",
+   "url": "https://www.bandsintown.com/e/109178912-sex-mex-at-hi-dive"
+  },
+  {
+   "date": "2027-05-11",
+   "band": "The Chats",
+   "venue": "Scoot Inn",
+   "city": "Austin, TX",
+   "area": "Austin",
+   "url": "https://www.bandsintown.com/e/109116037-the-chats-at-scoot-inn"
+  },
+  {
+   "date": "2027-05-16",
+   "band": "The Chats",
+   "venue": "SOMA",
+   "city": "San Diego, CA",
+   "area": "SoCal",
+   "url": "https://www.bandsintown.com/e/109116022-the-chats-at-soma"
+  },
+  {
+   "date": "2027-05-18",
+   "band": "The Chats",
+   "venue": "The Roxy Theatre",
+   "city": "Los Angeles, CA",
+   "area": "SoCal",
+   "url": "https://www.bandsintown.com/e/109116028-the-chats-at-the-roxy-theatre"
+  },
+  {
+   "date": "2027-05-20",
+   "band": "The Chats",
+   "venue": "The Fonda Theatre",
+   "city": "Los Angeles, CA",
+   "area": "SoCal",
+   "url": "https://www.bandsintown.com/e/109126370-the-chats-at-the-fonda-theatre"
+  }
+ ]
+}
+    </script>
   </aside>
   <!-- CALENDAR END -->
   </div>
@@ -442,6 +735,33 @@ footer a{color:inherit;font-weight:600}
 
   const go = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); };
   window.addEventListener('hashchange', go); go();
+}
+</script>
+<script>
+{
+  const data = JSON.parse(document.getElementById('shows-data').textContent);
+  const sel = document.getElementById('area'), list = document.getElementById('cal-list'), note = document.getElementById('cal-note');
+  const d = s => new Date(s + 'T12:00:00');
+  const fmt = (s, o) => d(s).toLocaleDateString('en-US', o);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const until = new Date(today); until.setMonth(until.getMonth() + 6);
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render() {
+    const v = sel.value; let rows;
+    if (v === 'week') {
+      rows = data.shows.filter(x => x.date >= data.weekStart && x.date <= data.weekEnd);
+      note.textContent = fmt(data.weekStart,{weekday:'short',month:'short',day:'numeric'}) + ' – ' + fmt(data.weekEnd,{weekday:'short',month:'short',day:'numeric'}) + ', anywhere in the world';
+    } else {
+      rows = data.shows.filter(x => x.area === v && d(x.date) >= today && d(x.date) <= until);
+      note.textContent = 'Next six months, through ' + until.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    }
+    rows.sort((a,b) => a.date.localeCompare(b.date));
+    list.innerHTML = rows.length ? rows.map(x => '<li><time>' + fmt(x.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'}) + '</time><b><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.band) + '</a></b>' + esc(x.venue) + ', ' + esc(x.city) + '</li>').join('')
+      : '<li class="empty">' + (v === 'week' ? 'No shows found this week.' : 'No shows found here in the next six months yet.') + '</li>';
+  }
+  try { const saved = localStorage.getItem('sd-area'); if (saved && [...sel.options].some(o => o.value === saved)) sel.value = saved; } catch (e) {}
+  sel.addEventListener('change', () => { try { localStorage.setItem('sd-area', sel.value); } catch (e) {} render(); });
+  render();
 }
 </script>
 </body>
