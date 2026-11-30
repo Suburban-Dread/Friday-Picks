@@ -69,10 +69,17 @@ dl.map dd{margin:2px 0 0}
 .none{padding:28px 0;font-size:17px;display:none}
 footer{margin-top:56px;padding-top:16px;border-top:2px solid var(--ink);color:var(--muted);font-size:14px;display:flex;gap:14px;align-items:center}
 footer img{width:72px;height:auto;border:2px solid var(--ink);filter:grayscale(1)}
-.mast .ig{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--accent,#d62d20)}
-.mast .ig:hover{background:#fff;color:var(--ink)}
+.mast .ig{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 14px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--accent,#d62d20)}
+.mast .ig:hover{background:var(--paper);color:var(--ink)}
 .mast .ig svg{width:18px;height:18px}
 footer a{color:inherit;font-weight:600}
+.lists{margin:28px 0 8px;padding:18px 20px;border:3px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+.lists h2{margin:0 0 4px;font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;line-height:1.2}
+.lists p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.lists ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.lists a{display:inline-flex;flex-direction:column;padding:10px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;box-shadow:4px 4px 0 var(--accent);transition:transform .12s}
+.lists a span{font-weight:400;font-size:13px;color:var(--muted)}
+.lists a:hover,.lists a:focus-visible{transform:translate(-2px,-2px);outline:none;border-color:var(--accent)}
 @media(max-width:760px){.mast .wrap{flex-direction:column;align-items:flex-start;gap:18px;padding:16px 16px 20px}.mast img{width:100%;max-width:420px}.mast .tagline{font-size:18px}.row{grid-template-columns:minmax(0,1fr)}.art{max-width:350px;width:100%}}
 @media(max-width:600px){.mast .label{padding:6px 14px 9px}.pick{grid-template-columns:minmax(0,1fr);padding:18px 16px;margin-right:6px;box-shadow:6px 6px 0 var(--ink)}.num{font-size:28px;margin-bottom:4px}.mast .label{bottom:-24px}}
 @media(prefers-reduced-motion:reduce){.stamp{transition:none}}
@@ -90,6 +97,16 @@ footer a{color:inherit;font-weight:600}
   <div class="intro">
     <div class="tally" id="tally"></div>
   </div>
+
+  <section class="lists" aria-labelledby="lists-h">
+    <h2 id="lists-h">Suburban Dread playlists</h2>
+    <p>The records behind the picks, on Apple Music.</p>
+    <ul>
+      <li><a href="https://music.apple.com/us/playlist/suburban-dread-best-of-2026/pl.u-r2yBrNYt1oY7M" target="_blank" rel="noopener">Best of 2026<span>Apple Music</span></a></li>
+      <li><a href="https://music.apple.com/us/playlist/2024/pl.u-yZyV47ATRJklV" target="_blank" rel="noopener">2024<span>Apple Music</span></a></li>
+      <li><a href="https://music.apple.com/us/playlist/2021-2024/pl.u-EdAVY1duly7gW" target="_blank" rel="noopener">2021–2024<span>Apple Music</span></a></li>
+    </ul>
+  </section>
 
   <nav class="strip" id="strip" aria-label="Jump to a week"></nav>
 
